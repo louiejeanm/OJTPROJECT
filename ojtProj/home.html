@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CCIS-LSG Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="icon" type="image/png" sizes="100x100" href="images/logo-modified.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 bg-background-light dark:bg-background-dark px-6 md:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg text-white">
+<img alt="CCIS College Logo" class="w-full h-full object-contain" data-alt="CCIS College official shield logo" src="images/lsglogo.jpg"/>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">CCIS Local Student Governement</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8 items-center">
+<label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-500 dark:text-slate-400 flex border-none bg-slate-200 dark:bg-primary/10 items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-200 dark:bg-primary/10 text-slate-900 dark:text-slate-100 focus:ring-1 focus:ring-primary h-full placeholder:text-slate-500 rounded-r-lg px-4 text-sm" placeholder="Search announcements..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+</div>
+<a href="profile.html">
+  <div 
+    class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" 
+    data-alt="User profile avatar of a male student" 
+    style='background-image: url("images/lsglogo.jpg");'>
+  </div>
+</a>
+
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-background-light dark:bg-background-dark p-4 gap-6">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center p-2">
+<div class="bg-primary/20 rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">shield_person</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-slate-100 text-sm font-bold">Officer Panel</h1>
+</div>
+</div>
+  <nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary transition-all duration-200 cursor-pointer border-l-4 border-primary" href="home.html"><span class="material-symbols-outlined">home</span><span class="font-medium">Home</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="events.html"><span class="material-symbols-outlined">event</span><span class="font-medium">Events</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="profile.html"><span class="material-symbols-outlined">person</span><span class="font-medium">Profile</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="annoucement.html"><span class="material-symbols-outlined">campaign</span><span class="font-medium">Announcement</span></a>
+</nav>
+</div>
+<div class="mt-auto">
+<a class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-500 hover:bg-red-600 text-white font-bold transition-all shadow-lg shadow-red-500/20" href="login.html">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-slate-50 dark:bg-background-dark/50 p-4 md:p-8">
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- Welcome Header -->
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Officer Dashboard</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base">Welcome back, CCIS Representative. Manage your campus announcements here.</p>
+</div>
+<!-- Create Announcement Area -->
+<div class="bg-background-dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-8">
+<div class="p-6 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Title</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-slate-900 dark:text-white placeholder:text-slate-400" placeholder="e.g., General Assembly 2024 Schedule" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Topic</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-slate-900 dark:text-white placeholder:text-slate-400" placeholder="e.g., Academic, Event, Urgent" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Message Body</label>
+<textarea class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-slate-900 dark:text-white placeholder:text-slate-400 resize-none" placeholder="Enter the detailed announcement content here..." rows="8"></textarea>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary hover:text-white transition-all text-sm font-semibold">
+<span class="material-symbols-outlined text-xl">image</span>
+                                Photo
+                            </button>
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary hover:text-white transition-all text-sm font-semibold">
+<span class="material-symbols-outlined text-xl">attach_file</span>
+                                File
+                            </button>
+</div>
+<button class="flex items-center gap-2 px-8 py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">send</span>
+                            Post Announcement
+                        </button>
+</div>
+</section>
+<!-- Feed Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Recent Announcements</h2>
+<button class="text-primary text-sm font-semibold hover:underline">View All</button>
+</div>
+<!-- Announcement Card 1 -->
+<div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="CCIS Logo" class="size-10 rounded-full object-cover" src="images/lsglogo.jpg"/>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide">General Assembly</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Posted 2 hours ago</p>
+</div>
+</div>
+<button class="text-slate-400"><span class="material-symbols-outlined">edit</span></button>
+</div>
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Join us this Friday for the semester's first General Assembly. We will be discussing the new student lounge proposals and budget allocations for upcoming department clubs. Room 402, 3:00 PM.
+                            </p>
+<div class="pt-2 flex gap-4 border-t border-slate-100 dark:border-primary/5">
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">favorite</span>
+                                    126
+                                </div>
+</div>
+</div>
+<!-- Announcement Card 2 -->
+<div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="CCIS Logo" class="size-10 rounded-full object-cover" src="images/lsglogo.jpg"/>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide">Scholarship Applications</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Posted Oct 25</p>
+</div>
+</div>
+<button class="text-slate-400"><span class="material-symbols-outlined">edit</span></button>
+</div>
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                The CCIS Excellence Scholarship application window is now open. Please find the requirements and the application form attached to this post. Deadline: Oct 30th.
+                            </p>
+<div class="bg-slate-50 dark:bg-primary/5 border border-slate-200 dark:border-primary/10 rounded-lg p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">picture_as_pdf</span>
+<span class="text-sm font-medium">scholarship_form_2024.pdf</span>
+</div>
+<button class="text-primary"><span class="material-symbols-outlined">download</span></button>
+</div>
+<div class="pt-2 flex gap-4 border-t border-slate-100 dark:border-primary/5">
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">favorite</span>
+                                    35
+                                </div>
+</div>
+</div>
+<!-- Announcement Card 3 -->
+<div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="CCIS Logo" class="size-10 rounded-full object-cover" src="images/lsglogo.jpg"/>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide">Annual Tech Fest</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Posted Oct 12 </p>
+</div>
+</div>
+<button class="text-slate-400"><span class="material-symbols-outlined">edit</span></button>
+</div>
+<div class="h-48 w-full rounded-lg bg-cover bg-center overflow-hidden" data-alt="College tech festival audience gathering" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBYmjUZmY8XlwN5SgT3euyfFJXFKrWC2A6x1TGLvVJU6ndGCbhG02pBIbCHYOKzxEjm27MdUlYpApslIw1zIxS4jZBaO05PpyYI37RsbdQPQAk51Stq1RxzO949QRAcP2vz9lEBM1cUp1-uJxJZtVFf0qhOXBrpgktwd9snIarwtFTGxbMvTnB5YXxWds_ZIr8idFENqX2_91sSEFPz0cA60FgqXBloj6RRylP9WtesjpVhKnIdiyj_F5ZWCcjF43oYjvY_7qZtcfw')"></div>
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Get ready for the biggest event of the year! CCIS Tech Fest 2024 is coming. Registration for the hackathon opens tomorrow at 9:00 AM.
+                            </p>
+<div class="pt-2 flex gap-4 border-t border-slate-100 dark:border-primary/5">
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">favorite</span>
+                                    58
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

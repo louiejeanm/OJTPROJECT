@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#dc2626",
+            "background-light": "#f8f9fc",
+            "background-dark": "#0f172a",
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            body: ['Space Grotesk', 'sans-serif']
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+<title>Instructor Dashboard - Professor Sarah Jenkins</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- BEGIN: Sidebar Navigation -->
+<aside class="w-64 flex-shrink-0 border-r border-primary/10 dark:bg-background-dark hidden lg:flex flex-col bg-white">
+<div class="p-6">
+<div class="flex items-center gap-3 text-primary mb-8">
+<img alt="EduPortal Logo" class="w-10 h-10 rounded-full object-cover" src="images/logo-modified.png"/>
+<h1 class="text-xl font-bold tracking-tight text-black dark:text-white">CSUCCIS</h1>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 border-l-4 border-primary text-primary font-semibold" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="CSINSP.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="annoucement.html">
+<span class="material-symbols-outlined">campaign</span>
+<span class="text-sm font-medium">Announcements</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-primary/10">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors w-full" href="#" id="logout-btn">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- END: Sidebar Navigation -->
+<!-- BEGIN: Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- BEGIN: Top Header -->
+<header class="h-16 border-b border-primary/10 dark:bg-background-dark px-8 flex items-center justify-between z-10 bg-white">
+<div class="flex-1 max-w-xl"></div>
+<div class="flex items-center gap-4 ml-8">
+<button class="relative flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-primary text-white text-[10px] font-bold flex items-center justify-center rounded-full hidden" id="notif-count">0</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="flex items-center gap-3 ml-2 pl-4 border-l border-primary/10">
+<a href="CSINSP.html" class="block h-8 w-8 rounded-full border-2 border-primary/20 overflow-hidden shrink-0">
+<img alt="Dr. Sarah Chen" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC87ocGmpjISjvECecPjL434kVUvl_dD8zaJGaaQKqKR3cOMrHP-IIg3gxdlSH_eyU6H7BhfokJ6UPJWLQoq_6pgu__03dzR7opoSHDj70XMm91GuDJpOXwGZCFat9uQIA7pxRueFqANxDCSiQzDjaHHkbCVHjknFkTrJHsyKVUB65E6KFOLXXmo0BJresdSWkr1-fPAC1yGQtKBx4YXI2xxYey5NR1Q5b656JVKqKkg0ZxzjjqdSyrXPGnYl3bEoRCSS2mdegaLyyu"/>
+</a>
+</div>
+</div>
+</header>
+<!-- END: Top Header -->
+<!-- BEGIN: Scrollable Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-8 dark:bg-[#0f172a] bg-white">
+<div class="max-w-5xl mx-auto space-y-8">
+<!-- BEGIN: Profile Card -->
+<section class="bg-background-light dark:bg-background-dark rounded-xl border border-primary/10 p-6 shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4 opacity-5">
+<span class="material-symbols-outlined text-[120px]">school</span>
+</div>
+<div class="flex flex-col md:flex-row gap-6 items-center md:items-start relative z-10">
+<div class="relative">
+<div class="h-24 w-24 rounded-full border-4 border-primary p-1">
+<div class="h-full w-full rounded-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAduQOx9GjCsgubmDBy_HUhRzAy7PcTVPqadnWJqJ0K72DwRv_XUKpix42Fd-XU1Dj3ABWPJNfQG20pI9tLS3-e-JCzCsAfeRz4_4VnYmMMrmbpHdqLr-wc10EQVs4I65qK8QqBazdTTsjQbitEqvcPO2_nV0gCEhRnZ6Z1S4IGABQDdGzXDK6VIPyj-DXjxeHTRSlHRgB-83-HLilzH69gRzl5ps7mwBlRpug7K6Kdkg1C_IhZTqTiKlhbzNLChlXRFLy1JVSm7Ad4')"></div>
+</div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h2 class="text-2xl font-bold">Professor Sarah Jenkins</h2>
+<p class="text-primary font-medium">Department of Computer Science</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Senior Instructor • 12 Years Experience</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-4 mt-4">
+<div class="bg-primary/5 px-3 py-1 rounded-full border border-primary/20 text-xs">
+<span class="font-bold">4</span> Active Courses
+                  </div>
+<div class="bg-primary/5 px-3 py-1 rounded-full border border-primary/20 text-xs">
+<span class="font-bold">156</span> Students
+                  </div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Profile Card -->
+<!-- BEGIN: Post Announcement Form -->
+<div class="bg-background-light dark:bg-background-dark rounded-xl border border-primary/10 p-6 shadow-sm">
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">add_circle</span>
+              Post New Announcement
+            </h3>
+<form class="space-y-4" id="announcement-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1">Target Course</label>
+<input class="w-full bg-slate-100 dark:bg-primary/5 border-primary/20 rounded-lg text-sm focus:ring-primary focus:border-primary border" id="form-course" placeholder="Target Course..." required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1">Subject</label>
+<input class="w-full bg-slate-100 dark:bg-primary/5 border-primary/20 rounded-lg text-sm focus:ring-primary focus:border-primary border" id="form-subject" placeholder="Announcement title..." required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1">Content</label>
+<textarea class="w-full bg-slate-100 dark:bg-primary/5 border-primary/20 rounded-lg text-sm focus:ring-primary focus:border-primary border" id="form-content" placeholder="Write your message here..." required="" rows="3"></textarea>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex gap-2">
+<button class="flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-primary/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">photo</span> Photo
+                  </button>
+<button class="flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-primary/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">attach_file</span> File
+                  </button>
+</div>
+<button class="bg-primary text-white px-8 py-2.5 rounded-lg font-bold hover:bg-primary/90 transition-colors flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-sm">send</span>
+                  Post Announcement
+                </button>
+</div>
+</form>
+</div>
+<!-- END: Post Announcement Form -->
+<!-- BEGIN: Feed Header -->
+<div class="flex items-center justify-between" id="feed-header-container">
+<h3 class="text-xl font-bold">Announcement Feed</h3>
+</div>
+<!-- END: Feed Header -->
+<!-- BEGIN: Announcement Feed Container -->
+<div class="space-y-6" id="announcement-feed">
+<!-- Feed Post 1 -->
+<article class="bg-background-light dark:bg-background-dark rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Professor Sarah Jenkins" class="h-10 w-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAduQOx9GjCsgubmDBy_HUhRzAy7PcTVPqadnWJqJ0K72DwRv_XUKpix42Fd-XU1Dj3ABWPJNfQG20pI9tLS3-e-JCzCsAfeRz4_4VnYmMMrmbpHdqLr-wc10EQVs4I65qK8QqBazdTTsjQbitEqvcPO2_nV0gCEhRnZ6Z1S4IGABQDdGzXDK6VIPyj-DXjxeHTRSlHRgB-83-HLilzH69gRzl5ps7mwBlRpug7K6Kdkg1C_IhZTqTiKlhbzNLChlXRFLy1JVSm7Ad4"/>
+<div>
+<p class="text-sm font-bold">Professor Sarah Jenkins</p>
+<p class="text-xs text-slate-500">Posted in <span class="text-primary">CS101: Intro to Algorithms</span> • 2h ago</p>
+</div>
+<button class="ml-auto text-slate-400 hover:text-primary transition-all hover:scale-110 cursor-pointer edit-btn" title="Edit Announcement">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<h4 class="text-lg font-bold mb-2">Midterm Exam Update</h4>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-4">
+                  Please note that the midterm exam has been rescheduled to Wednesday. It will take place in Hall B. I've attached the seating chart below for your reference. Please arrive 15 minutes early.
+                </p>
+<div class="rounded-lg overflow-hidden border border-primary/10 mb-4 group cursor-pointer">
+<div class="bg-primary/5 p-2 flex items-center justify-between">
+<span class="text-xs font-medium text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">map</span>
+                      Seating_Chart_Hall_B.jpg
+                    </span>
+<span class="material-symbols-outlined text-sm text-slate-400">download</span>
+</div>
+<div class="h-48 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuADoLMkQcAxBkrrDsZW5WVBAZr4t4_ptaPxZ4_aJ7OKQvRBAIS1E1M_jHyNQQeAsQfZmbpQWH5Ok92id2xRiPnYqkfyEv_DKgYz545yYY0XKZXdlbnerTzKdT5PC-5T_zSOQmWvsI3lV8jlbtSZv5WCG4D7lxfVmImf1LFMbjRIgZ2eFhLrXNpyjCW4_72NbMf9bicQLOLA96pCZRjf_0lzQ76z-6lEzL-Fh26vTRUD_NImMHFhC0pCx4n1CvTttOVGQonjFRyNckJ3')"></div>
+</div>
+<div class="flex items-center gap-4 pt-4 border-t border-primary/5">
+<button class="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm">
+<span class="material-symbols-outlined text-primary fill-[1]">favorite</span>
+                    24 Hearts
+                  </button>
+</div>
+</div>
+</article>
+<!-- Feed Post 2 -->
+<article class="bg-background-light dark:bg-background-dark rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Professor Sarah Jenkins" class="h-10 w-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAduQOx9GjCsgubmDBy_HUhRzAy7PcTVPqadnWJqJ0K72DwRv_XUKpix42Fd-XU1Dj3ABWPJNfQG20pI9tLS3-e-JCzCsAfeRz4_4VnYmMMrmbpHdqLr-wc10EQVs4I65qK8QqBazdTTsjQbitEqvcPO2_nV0gCEhRnZ6Z1S4IGABQDdGzXDK6VIPyj-DXjxeHTRSlHRgB-83-HLilzH69gRzl5ps7mwBlRpug7K6Kdkg1C_IhZTqTiKlhbzNLChlXRFLy1JVSm7Ad4"/>
+<div>
+<p class="text-sm font-bold">Professor Sarah Jenkins</p>
+<p class="text-xs text-slate-500">Posted in <span class="text-primary">CS204: Data Structures</span> • 5h ago</p>
+</div>
+<button class="ml-auto text-slate-400 hover:text-primary transition-all hover:scale-110 cursor-pointer edit-btn" title="Edit Announcement">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<h4 class="text-lg font-bold mb-2">Laboratory Assignments - Week 4</h4>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6">
+                  New lab materials are now available. Please review the updated syllabus and the first lab assignment instructions.
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/10 hover:border-primary/30 transition-all cursor-pointer">
+<div class="h-10 w-10 rounded bg-red-500/10 flex items-center justify-center text-red-500">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-bold truncate">Syllabus_Updated.pdf</p>
+<p class="text-[10px] text-slate-500">2.4 MB • PDF Document</p>
+</div>
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-xl">download</span>
+</button>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/10 hover:border-primary/30 transition-all cursor-pointer">
+<div class="h-10 w-10 rounded bg-red-500/10 flex items-center justify-center text-red-500">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-bold truncate">Lab_Assignment_01.pdf</p>
+<p class="text-[10px] text-slate-500">1.8 MB • PDF Document</p>
+</div>
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-xl">download</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-4 pt-4 border-t border-primary/5">
+<button class="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm">
+<span class="material-symbols-outlined">favorite</span>
+                    15 Hearts
+                  </button>
+</div>
+</div>
+</article>
+<!-- Feed Post 3 -->
+<article class="bg-background-light dark:bg-background-dark rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Professor Sarah Jenkins" class="h-10 w-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAduQOx9GjCsgubmDBy_HUhRzAy7PcTVPqadnWJqJ0K72DwRv_XUKpix42Fd-XU1Dj3ABWPJNfQG20pI9tLS3-e-JCzCsAfeRz4_4VnYmMMrmbpHdqLr-wc10EQVs4I65qK8QqBazdTTsjQbitEqvcPO2_nV0gCEhRnZ6Z1S4IGABQDdGzXDK6VIPyj-DXjxeHTRSlHRgB-83-HLilzH69gRzl5ps7mwBlRpug7K6Kdkg1C_IhZTqTiKlhbzNLChlXRFLy1JVSm7Ad4"/>
+<div>
+<p class="text-sm font-bold">Professor Sarah Jenkins</p>
+<p class="text-xs text-slate-500">Posted in <span class="text-primary">CS112: Programming Language</span> • 8h ago</p>
+</div>
+<button class="ml-auto text-slate-400 hover:text-primary transition-all hover:scale-110 cursor-pointer edit-btn" title="Edit Announcement">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<h4 class="text-lg font-bold mb-2">Laboratory Reports Due</h4>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6">All Week 7 lab reports must be uploaded to the portal by midnight tonight. Late submissions will incur a 10% penalty per day...</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+<div class="flex items-center gap-4 pt-4 border-t border-primary/5">
+<button class="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm">
+<span class="material-symbols-outlined">favorite</span>
+                                            20 Hearts
+                                        </button>
+</div>
+</div>
+</article>
+</div>
+<!-- END: Announcement Feed Container -->
+</div>
+</div>
+<!-- END: Scrollable Dashboard Content -->
+</main>
+<!-- END: Main Content Area -->
+</div>
+<!-- BEGIN: JavaScript Functionality -->
+<script data-purpose="form-handler">document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('announcement-form');
+      const feedContainer = document.getElementById('announcement-feed');
+      const postBtn = form.querySelector('button[type="submit"]');
+      const originalBtnContent = postBtn.innerHTML;
+      const notifDot = document.getElementById('notif-dot');
+      
+      let editingPost = null;
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const course = document.getElementById('form-course').value.trim();
+        const subject = document.getElementById('form-subject').value.trim();
+        const content = document.getElementById('form-content').value.trim();
+
+        if (!course || !subject || !content) {
+          alert('Please fill out all fields.');
+          return;
+        }
+
+        if (editingPost) {
+          editingPost.querySelector('.text-primary').textContent = course;
+          editingPost.querySelector('h4').textContent = subject;
+          editingPost.querySelector('p.text-sm.mb-4, p.text-sm.mb-6').textContent = content;
+          
+          editingPost.classList.add('ring-2', 'ring-green-500');
+          setTimeout(() => editingPost.classList.remove('ring-2', 'ring-green-500'), 1000);
+          
+          editingPost = null;
+          postBtn.innerHTML = originalBtnContent;
+        } else {
+          const newPost = document.createElement('article');
+          newPost.className = 'bg-background-light dark:bg-background-dark rounded-xl border border-primary/10 shadow-sm overflow-hidden animate-pulse';
+          
+          setTimeout(() => {
+            newPost.classList.remove('animate-pulse');
+          }, 1000);
+
+          newPost.innerHTML = `
+            <div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Professor Sarah Jenkins" class="h-10 w-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAduQOx9GjCsgubmDBy_HUhRzAy7PcTVPqadnWJqJ0K72DwRv_XUKpix42Fd-XU1Dj3ABWPJNfQG20pI9tLS3-e-JCzCsAfeRz4_4VnYmMMrmbpHdqLr-wc10EQVs4I65qK8QqBazdTTsjQbitEqvcPO2_nV0gCEhRnZ6Z1S4IGABQDdGzXDK6VIPyj-DXjxeHTRSlHRgB-83-HLilzH69gRzl5ps7mwBlRpug7K6Kdkg1C_IhZTqTiKlhbzNLChlXRFLy1JVSm7Ad4"/>
+<div>
+<p class="text-sm font-bold">Professor Sarah Jenkins</p>
+<p class="text-xs text-slate-500">Posted in <span class="text-primary">${course}</span> • Just now</p>
+</div>
+<button class="ml-auto text-slate-400 hover:text-primary transition-all hover:scale-110 cursor-pointer edit-btn" title="Edit Announcement">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<h4 class="text-lg font-bold mb-2">${subject}</h4>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-4">${content}</p>
+<div class="flex items-center gap-4 pt-4 border-t border-primary/5">
+<button class="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors text-sm">
+<span class="material-symbols-outlined">favorite</span>
+0 Hearts
+                </button>
+</div>
+</div>`;
+          
+          feedContainer.prepend(newPost);
+        }
+
+        form.reset();
+        
+        const successContent = '<span class="material-symbols-outlined">check_circle</span> ' + (editingPost ? 'Updated!' : 'Posted!');
+        const currentBtn = postBtn;
+        currentBtn.classList.remove('bg-primary');
+        currentBtn.classList.add('bg-green-600');
+        currentBtn.innerHTML = successContent;
+        
+        setTimeout(() => {
+          currentBtn.classList.add('bg-primary');
+          currentBtn.classList.remove('bg-green-600');
+          currentBtn.innerHTML = editingPost ? '<span class="material-symbols-outlined text-sm">update</span> Update Announcement' : originalBtnContent;
+        }, 2000);
+      });
+
+      feedContainer.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('button.edit-btn');
+        if (editBtn) {
+          const article = editBtn.closest('article');
+          editingPost = article;
+
+          document.getElementById('form-course').value = article.querySelector('.text-primary').textContent;
+          document.getElementById('form-subject').value = article.querySelector('h4').textContent;
+          document.getElementById('form-content').value = article.querySelector('p.text-sm.mb-4, p.text-sm.mb-6').textContent.trim();
+
+          postBtn.innerHTML = '<span class="material-symbols-outlined text-sm">update</span> Update Announcement';
+          form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const reactBtn = e.target.closest('button:has(.material-symbols-outlined)');
+        if (reactBtn && reactBtn.textContent.includes('Hearts')) {
+          const icon = reactBtn.querySelector('.material-symbols-outlined');
+          const isLiked = icon.classList.contains('fill-[1]');
+          
+          let match = reactBtn.textContent.match(/(\d+)/);
+          let currentCount = match ? parseInt(match[1], 10) : 0;
+
+          if (isLiked) {
+            icon.classList.remove('fill-[1]', 'text-primary');
+            reactBtn.classList.remove('text-primary');
+            currentCount = Math.max(0, currentCount - 1);
+          } else {
+            icon.classList.add('fill-[1]', 'text-primary');
+            reactBtn.classList.add('text-primary');
+            currentCount = currentCount + 1;
+            
+            let notifCount = 0;
+            const notifBadge = document.getElementById("notif-count");
+
+            notifCount++;
+
+            if (notifBadge) {
+              notifBadge.textContent = notifCount;
+              notifBadge.classList.remove("hidden");
+            }
+          }
+          
+          reactBtn.innerHTML = `<span class="material-symbols-outlined ${icon.className}">favorite</span> ${currentCount} Hearts`;
+        }
+      });
+
+      const logoutBtn = document.getElementById('logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.body.innerHTML = `
+            <div class="flex flex-col items-center justify-center h-screen bg-background-light dark:bg-background-dark font-display">
+<div class="p-8 bg-white dark:bg-slate-900 rounded-2xl border border-primary/10 shadow-xl text-center">
+<span class="material-symbols-outlined text-primary text-6xl mb-4">logout</span>
+<h1 class="text-2xl font-bold mb-2">Logging out...</h1>
+<p class="text-slate-500 mb-6">Please wait while we secure your session.</p>
+</div>
+</div>
+          `;
+          
+          setTimeout(() => {
+            document.body.innerHTML = `
+              <div class="flex flex-col items-center justify-center h-screen bg-background-light dark:bg-background-dark font-display text-center">
+<div class="p-8">
+<img class="w-16 h-16 rounded-full mx-auto mb-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHbTboNETMgpTdT5rI_GdFT19n_Scp1HkSLRVV10cRG0ovLz3N_207Z8nxLfL0vKYmD5IwrukOyttnR4p7Dwu36zyAr81A0YU4SzHpVk_6_StzwTQcBqaJy-QMqwYwz6IYsYYPbQWQ1Ju_n_wP4HpiJ7vrnOkLGA23QfNvuPJGfVMzRuKashkmMBRRiDRhGn7woD_HSI1wHVb9Yt3U7dQXjFcf1NNY7Hud8PiBE-t4opZxkbC3Q81fQChyGAKHZrI1irZn66CMTCI">
+<h1 class="text-3xl font-bold mb-4">Logged Out</h1>
+<p class="text-slate-500 mb-8 max-w-sm">You have been successfully logged out of EduPortal. We hope to see you again soon!</p>
+<button class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-primary/90 transition-all" onclick="window.location.reload()">
+                    Return to Login
+                  </button>
+</img></div>
+</div>
+            `;
+          }, 1500);
+        });
+      }
+    });</script>
+<!-- END: JavaScript Functionality -->
+</body></html>

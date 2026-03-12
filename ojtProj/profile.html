@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="icon" type="image/png" sizes="100x100" href="images/logo-modified.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Space Grotesk', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 lg:px-10 py-3">
+<div class="flex items-center justify-between whitespace-nowrap">
+<div class="flex items-center gap-3">
+  <img src="images/lsglogo.jpg" alt="CSUCCIS Logo" class="w-8 h-8 rounded-full object-cover">
+  <h2 class="text-slate-900 dark:text-white text-xl font-black leading-tight tracking-tight">
+    CCIS Local Student Government
+  </h2>
+</div>
+<div class="flex flex-1 justify-end items-center gap-4 lg:gap-6">
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button class="flex items-center gap-2 pl-1 pr-1 py-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-all border border-transparent">
+<div class="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img class="h-10 w-10 object-cover" data-alt="User profile avatar of a smiling professional woman" src="images/lsglogo.jpg"/>
+</div>
+<span class="hidden lg:block text-sm font-semibold pr-2">CCISLSG</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 w-full">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-background-light dark:bg-background-dark p-4 gap-6">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center p-2">
+</div>
+  <nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="home.html"><span class="material-symbols-outlined">home</span><span class="font-medium">Home</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="events.html"><span class="material-symbols-outlined">event</span><span class="font-medium">Events</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary transition-all duration-200 cursor-pointer border-l-4 border-primary" href="profile.html"><span class="material-symbols-outlined">person</span><span class="font-medium">Profile</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="annoucement.html"><span class="material-symbols-outlined">campaign</span><span class="font-medium">Announcement</span></a>
+</nav>
+</div>
+<div class="mt-auto">
+<a class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-500 hover:bg-red-600 text-white font-bold transition-all shadow-lg shadow-red-500/20" href="login.html">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 p-6 bg-background-light dark:bg-background-dark lg:p-8 max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-10">
+<h1 class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Edit Profile</h1>
+<p class="mt-2 text-slate-500 dark:text-slate-400 text-lg">Update your professional information for the faculty directory.</p>
+</div>
+<!-- Profile Card -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Avatar & Quick Actions -->
+<div class="lg:col-span-1">
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-8 flex flex-col items-center text-center sticky top-24">
+<div class="relative mb-6">
+<div class="h-40 w-40 rounded-full ring-4 ring-slate-50 dark:ring-slate-800 overflow-hidden bg-slate-200 flex items-center justify-center">
+    <img class="h-full w-full object-contain" alt="CCISLG Logo" src="images/lsglogo.jpg"/>
+</div>
+<button class="absolute bottom-2 right-2 bg-primary text-white p-2.5 rounded-full shadow-lg border-4 border-white dark:border-slate-900 hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</button>
+</div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">CCISLSG</h2>
+<p class="text-slate-500 text-sm">LOCAL STUDENT GOVERNMENT</p>
+<div class="w-full border-t border-slate-100 dark:border-slate-800 my-6"></div>
+<button class="w-full flex items-center justify-center gap-2 px-6 py-3 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+        Change Photo
+      </button>
+</div>
+</div>
+<!-- Right Column: Form Fields -->
+<div class="lg:col-span-2 flex flex-col gap-8">
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-8">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+        Personal Information
+      </h3>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300" for="fullName">Full Name</label>
+<div class="relative group">
+<input class="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-slate-900 dark:text-white" id="fullName" type="text" value="Dr. Sarah Chen"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300" for="emailAddress">Email Address</label>
+<div class="relative group">
+<input class="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-slate-900 dark:text-white" id="emailAddress" type="email" value="s.chen@csuccis.edu.ph"/>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-slate-100 dark:border-slate-800">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+            Security &amp; Access
+          </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">Password</label>
+<button class="flex items-center justify-between w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-left" type="button">
+<span class="text-slate-400">••••••••••••</span>
+<span class="text-primary text-xs font-bold">Update</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-8 flex justify-end gap-4">
+<button class="px-8 py-3.5 text-slate-600 dark:text-slate-400 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all" type="button">
+            Cancel
+          </button>
+<button class="bg-primary text-white py-3.5 px-10 rounded-xl font-bold shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all active:scale-[0.98]" type="submit">
+            Save Changes
+          </button>
+</div>
+</form>
+</div>
+<!-- Helper Footer moved inside grid for better layout -->
+<div class="p-6 bg-primary/5 rounded-2xl border border-primary/10 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white">Need to update more info?</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 mt-1">For changes to Department, Rank, or Employee ID, please contact the administrative office directly.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Helper Footer (Faculty specific) -->
+</main>
+</div>
+</div>
+</body></html>

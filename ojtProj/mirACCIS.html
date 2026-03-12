@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MirACCIS - College of Computing and Information Sciences</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts for Professional Typography -->
+<link rel="icon" type="image/png" sizes="100x100" href="images/logo-modified.png">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;600;800&amp;family=Dancing+Script:wght@600&amp;display=swap" rel="stylesheet"/>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandOrange: '#f97316',
+            brandDark: '#111827',
+          },
+          fontFamily: {
+            serif: ['Crimson Pro', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            script: ['Dancing Script', 'cursive'],
+          },
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography">
+    .hero-gradient {
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(249, 115, 22, 0.3)), url('images/Modern\ commercial\ building\ under\ clear\ sky.png');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-gray-900">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-brandOrange border-b border-gray-100 px-4 py-3 flex items-center justify-between shadow-sm" data-purpose="navigation-header">
+<div class="flex items-center gap-3">
+<!-- CCIS Logo Placeholder -->
+<div class="flex items-center gap-3">
+<img alt="University Logo" class="h-12 w-12 rounded-full border border-white/30" src="images/logo-modified.png"/>
+<div>
+<div class="flex flex-col">
+<h1 class="font-extrabold text-xl leading-none text-white tracking-tight">CCIS</h1>
+<p class="text-[10px] uppercase tracking-wider text-white-500 font-semibold">College of Computing and Information Sciences</p>
+</div>
+</div>
+<!-- Mobile Menu Icon -->
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<main>
+<section class="relative h-[calc(100vh-64px)] min-h-[600px] flex items-center justify-center overflow-hidden hero-gradient" data-purpose="hero-banner">
+<!-- Gradient Overlay for Contrast -->
+<div class="absolute inset-0 bg-black/50"></div>
+<div class="relative z-10 px-6 text-center max-w-md mx-auto">
+<!-- University Header Text -->
+<h2 class="text-white font-serif uppercase tracking-[0.2em] text-xl mb-4 drop-shadow-md">
+          College of Computing and Information Sciences
+        </h2>
+<!-- Future Tagline -->
+<p class="text-brandOrange italic tracking-widest text-lg font-medium mb-8 drop-shadow-sm">
+          Build your Future with CCIS
+        </p>
+<!-- Welcome Script -->
+<div class="mb-2">
+<span class="font-script text-white text-4xl drop-shadow-lg">Welcome to,</span>
+</div>
+<!-- Main Brand Name -->
+<h3 class="text-white text-7xl font-extrabold tracking-tighter mb-10 drop-shadow-2xl">
+          Mir<span class="text-brandOrange">ACCIS</span>
+</h3>
+<!-- Action Button -->
+<div class="flex flex-col gap-4 items-center">
+<a class="w-full max-w-[280px] py-4 px-8 bg-brandOrange hover:bg-orange-600 text-white font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl text-center border-2 border-brandOrange" data-purpose="login-button" href="login.html">
+            Login to Portal
+          </a>
+</div>
+</div>
+<!-- Decorative element: subtle orange pulse at bottom -->
+</div>
+</section>
+</main>
+<!-- END: HeroSection -->
+ <section class="py-20 px-6 bg-white" id="about">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-brandDark font-extrabold text-4xl mb-2">About mirACCIS</h2>
+      <div class="h-1 w-20 bg-brandOrange mx-auto"></div>
+    </div>
+    
+    <div class="prose prose-lg text-gray-600 leading-relaxed">
+      <p class="mb-6">
+        <span class="font-bold text-brandDark">mirACCIS</span> (Mirror Announcement System for CCIS) is an innovative IoT ecosystem designed to bridge the gap between digital administration and physical student spaces. Developed specifically for the <span class="font-semibold text-brandOrange">College of Computing and Information Sciences</span>, this project transforms a standard reflective surface into a dynamic, real-time information hub.
+      </p>
+      
+      <p class="mb-6">
+        The system operates through a seamless integration of software and hardware. It begins at the <strong>Instructor Portal</strong>, where faculty members can securely log in to manage and post announcements tailored to their specific subjects. Once an announcement is published, the data is instantly synchronized with our cloud database. 
+      </p>
+
+      <div class="bg-gray-50 border-l-4 border-brandOrange p-6 my-8 rounded-r-lg">
+        <p class="italic font-serif text-lg">
+          "By merging web development with physical hardware, we ensure that the flow of academic information is as modern as the curriculum we study."
+        </p>
+      </div>
+
+      <p>
+        On the physical end, the <strong>Smart Mirror</strong>—powered by a micro-computing unit—fetches these updates in real-time. Using high-contrast display technology behind a two-way mirror, the system projects crisp, readable academic updates, schedules, and reminders. This allows students to stay informed at a glance, turning a routine morning check into a productive information experience without the clutter of traditional paper bulletins.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- BEGIN: SimpleFooter -->
+<footer class="bg-brandOrange py-8 px-6 text-center" data-purpose="site-footer">
+<div class="max-w-screen-xl mx-auto">
+<p class="text-white text-sm tracking-wide">
+        © 2026 CCIS Mirror Announcement Portal. All Rights Reserved.
+      </p>
+</div>
+</footer>
+<!-- END: SimpleFooter -->
+</body></html>

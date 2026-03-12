@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html class="" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CCIS-LSG Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="icon" type="image/png" sizes="100x100" href="images/logo-modified.png">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Photo Collage Overlay */
+        .photo-overlay {
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .photo-overlay:hover { background: rgba(0, 0, 0, 0.7); }
+    </style>
+</head>
+<body class="bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="layout-container flex h-screen flex-col">
+        <header class="flex items-center justify-between border-b border-primary/20 bg-background-light dark:bg-background-dark px-6 md:px-10 py-3 sticky top-0 z-50">
+            <div class="flex items-center gap-4">
+                <div class="size-10 flex items-center justify-center bg-primary rounded-lg shadow-lg shadow-primary/20">
+                    <img alt="LSG Logo" class="w-full h-full object-contain p-1" src="images/lsglogo.jpg"/>
+                </div>
+                <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold tracking-tight">CCIS Local Student Government</h2>
+            </div>
+            
+            <div class="flex flex-1 justify-end gap-4 items-center">
+                <div class="flex gap-2">
+                    <button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 hover:text-primary transition-all">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 hover:text-primary transition-all" onclick="document.documentElement.classList.toggle('dark')">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                    </button>
+                </div>
+                <div class="h-10 w-10 rounded-full border-2 border-primary bg-cover bg-center" style='background-image: url("images/lsglogo.jpg");'></div>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+            <aside class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-background-light dark:bg-background-dark p-4">
+                <nav class="flex-1 space-y-2">
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary border-l-4 border-primary" href="home.html">
+                        <span class="material-symbols-outlined">home</span><span class="font-medium">Home</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all" href="events.html">
+                        <span class="material-symbols-outlined">event</span><span class="font-medium">Events</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all" href="announcement.html">
+                        <span class="material-symbols-outlined">campaign</span><span class="font-medium">Announcements</span>
+                    </a>
+                </nav>
+                <a class="mt-auto flex items-center justify-center gap-2 py-3 rounded-lg bg-red-500 hover:bg-red-600 text-white font-bold transition-all" href="login.html">
+                    <span class="material-symbols-outlined text-sm">logout</span><span class="text-sm">Logout</span>
+                </a>
+            </aside>
+
+            <main class="flex-1 overflow-y-auto bg-slate-50 dark:bg-background-dark/50 p-4 md:p-8">
+                <div class="max-w-3xl mx-auto space-y-8">
+                    <div class="flex flex-col gap-1">
+                        <h1 class="text-3xl font-black tracking-tight">Officer Dashboard</h1>
+                        <p class="text-slate-500">Welcome back, Representative. Post your updates below.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <textarea class="w-full bg-slate-50 dark:bg-slate-800/50 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary transition-all mb-4 min-h-[120px]" placeholder="What's happening in CCIS?"></textarea>
+                        <div class="flex justify-between items-center">
+                            <div class="flex gap-2">
+                                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-primary"><span class="material-symbols-outlined">image</span></button>
+                                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-primary"><span class="material-symbols-outlined">attach_file</span></button>
+                            </div>
+                            <button class="bg-primary text-white px-8 py-2.5 rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">Post</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <h2 class="text-xl font-bold px-1">Recent Announcements</h2>
+                        
+                        <div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 rounded-2xl p-6 space-y-4 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <img class="size-10 rounded-full border border-primary/20" src="images/lsglogo.jpg"/>
+                                <div>
+                                    <p class="text-sm font-bold uppercase tracking-wide">CCIS Tech Fest 2024</p>
+                                    <p class="text-xs text-slate-500">Posted 2 hours ago</p>
+                                </div>
+                            </div>
+                            
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Experience the biggest tech event at Caraga State University! Join our hackathon, seminars, and networking sessions. Registration is now open for all CCIS students.
+                            </p>
+
+                            <div class="grid grid-cols-2 gap-2 h-72 w-full rounded-2xl overflow-hidden shadow-inner">
+                                <div class="h-full w-full bg-cover bg-center cursor-pointer hover:opacity-90 transition-opacity" 
+                                     style="background-image: url('images/ccis1.png')" onclick="openGallery(0)"></div>
+                                <div class="grid grid-rows-2 gap-2 h-full">
+                                    <div class="h-full w-full bg-cover bg-center cursor-pointer hover:opacity-90 transition-opacity" 
+                                         style="background-image: url('images/Modern\ commercial\ building\ under\ clear\ sky.png')" onclick="openGallery(1)"></div>
+                                    <div class="relative h-full w-full bg-cover bg-center" style="background-image: url('images/logo-modified.png')">
+                                        <div class="absolute inset-0 photo-overlay" onclick="openGallery(2)">+3 more</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="gallery-modal" class="fixed inset-0 bg-black/95 z-[100] hidden flex-col items-center justify-center p-6">
+        <button onclick="closeGallery()" class="absolute top-8 right-8 text-white hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+        <div class="w-full max-w-5xl h-[75vh] flex items-center justify-center group">
+            <button onclick="prevImg()" class="absolute left-10 p-4 text-white/50 hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-5xl">chevron_left</span>
+            </button>
+            <img id="gallery-img" src="" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition-all duration-300">
+            <button onclick="nextImg()" class="absolute right-10 p-4 text-white/50 hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-5xl">chevron_right</span>
+            </button>
+        </div>
+        <div class="mt-8 text-white/60 font-medium tracking-widest uppercase text-sm">
+            Image <span id="current-index-text" class="text-primary">1</span> of <span id="total-index-text">5</span>
+        </div>
+    </div>
+
+    <script>
+        // Data for the photos (you can replace these with actual paths)
+        const photos = [
+            'images/ccis1.png',
+            'images/Modern commercial building under clear sky.png',
+            'images/logo-modified.png',
+            'images/lsglogo.jpg',
+            'images/ccis1.png'
+        ];
+        
+        let currentIndex = 0;
+
+        function openGallery(index) {
+            currentIndex = index;
+            updateGallery();
+            document.getElementById('gallery-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGallery() {
+            document.getElementById('gallery-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateGallery() {
+            const img = document.getElementById('gallery-img');
+            img.style.opacity = '0'; // Simple fade out
+            setTimeout(() => {
+                img.src = photos[currentIndex];
+                img.style.opacity = '1'; // Simple fade in
+                document.getElementById('current-index-text').innerText = currentIndex + 1;
+                document.getElementById('total-index-text').innerText = photos.length;
+            }, 150);
+        }
+
+        function nextImg() {
+            currentIndex = (currentIndex + 1) % photos.length;
+            updateGallery();
+        }
+
+        function prevImg() {
+            currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+            updateGallery();
+        }
+
+        // Close on Background Click or Escape
+        document.getElementById('gallery-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeGallery();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeGallery();
+            if (e.key === 'ArrowRight') nextImg();
+            if (e.key === 'ArrowLeft') prevImg();
+        });
+    </script>
+</body>
+</html>

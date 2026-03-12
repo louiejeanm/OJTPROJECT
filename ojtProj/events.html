@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Academic Calendar - CCIS Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="icon" type="image/png" sizes="100x100" href="images/logo-modified.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                colors: {
+                    primary: {
+                        DEFAULT: '#FF6B00',
+                        hover: '#E66000',
+                    },
+                    background: {
+                        light: '#F8FAFC',
+                        dark: '#000000',
+                    }
+                },
+                fontFamily: {
+                    display: ['Space Grotesk', 'sans-serif'],
+                    body: ['Space Grotesk', 'sans-serif'],
+                }
+            }
+        }
+    }
+    </script>
+<style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-1 { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-primary/20 bg-background-light dark:bg-background-dark flex flex-col h-screen sticky top-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white">
+<img src="images/lsglogo.jpg"></span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-none">CCISLSG</h1>
+<p class="text-xs text-primary font-medium">Local Student Government</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="home.html"><span class="material-symbols-outlined">Home</span><span class="font-medium">Home</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary transition-all duration-200 cursor-pointer border-l-4 border-primary" href="#"><span class="material-symbols-outlined">event</span><span class="font-medium">Events</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="profile.html"><span class="material-symbols-outlined">person</span><span class="font-medium">Profile</span></a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/10 transition-all duration-200 cursor-pointer" href="annoucement.html"><span class="material-symbols-outlined">campaign</span><span class="font-medium">Announcement</span></a>
+</nav>
+  <div class="mt-auto">
+<a class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-500 hover:bg-red-600 text-white font-bold transition-all shadow-lg shadow-red-500/20" href="login.html">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="p-6 border-b border-primary/10 bg-white/50 dark:bg-black/20">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <h2 class="text-2xl font-bold text-slate-800 dark:text-white">Academic Calendar</h2>
+                
+                <div class="flex items-center gap-2 bg-primary/5 p-1 rounded-xl border border-primary/10">
+                    <select id="calendar-month" class="bg-transparent border-none focus:ring-0 text-sm font-bold text-primary cursor-pointer py-1.5 pl-3 pr-8 appearance-none">
+                        <option value="0" selected> Month</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">March</option>
+                        <option value="5">April</option>
+                        <option value="6">May</option>
+                        <option value="7">June</option><option value="8">July</option>
+                        <option value="9">August</option><option value="10">September</option>
+                        <option value="11">October</option><option value="12">November</option>
+                        <option value="13">December</option>
+                        </select>
+                    <div class="w-px h-4 bg-primary/20"></div>
+                    <select id="calendar-year" class="bg-transparent border-none focus:ring-0 text-sm font-bold text-primary cursor-pointer py-1.5 pl-3 pr-8 appearance-none">
+                        <option selected>Year</option>
+                        <option>2023</option>
+                        <option>2024</option>
+                        <option>2025</option>
+                        <option>2026</option>
+                        <option>2027</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="relative group">
+                    <div class="flex items-center bg-primary/10 rounded-lg px-3 py-1.5 focus-within:ring-2 ring-primary">
+                        <span class="material-symbols-outlined text-sm opacity-60">search</span>
+                        <input class="bg-transparent border-none focus:ring-0 text-sm w-48 font-display" placeholder="Search events..." type="text"/>
+                    </div>
+                </div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+
+                <button class="flex items-center gap-2 px-4 h-10 rounded-lg bg-primary hover:bg-primary-hover text-white transition-colors font-semibold text-sm shadow-lg shadow-primary/20 cursor-pointer" id="btn-post-event" onclick="document.getElementById('modal-create-event').classList.remove('hidden')">
+                    <span class="material-symbols-outlined text-[20px]">add</span>
+                    Post New Event
+                </button>
+            </div>
+        </div>
+    </header>
+<!-- Dynamic Content Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Calendar Grid -->
+<section class="flex-1 p-6 overflow-y-auto">
+<div class="grid grid-cols-7 gap-px bg-primary/10 border border-primary/10 rounded-xl overflow-hidden shadow-2xl shadow-black/20">
+<!-- Days Header -->
+<div class="bg-primary/5 p-4 text-center font-bold text-xs uppercase tracking-wider text-primary">Sun</div>
+<div class="bg-primary/5 p-4 text-center font-bold text-xs uppercase tracking-wider text-primary">Mon</div>
+<div class="bg-primary/5 p-4 text-center font-bold text-xs uppercase tracking-wider text-primary">Tue</div>
+<div class="bg-primary/5 p-4 text-center font-bold text-xs uppercase tracking-wider text-primary">Wed</div>
+<div class="bg-primary/5 p-4 text-center font-bold text-xs uppercase tracking-wider text-primary">Thu</div>
+<div class="bg-primary/5 p-4 text-center font-bold text-xs uppercase tracking-wider text-primary">Fri</div>
+<div class="bg-primary/5 p-4 text-center font-bold text-xs uppercase tracking-wider text-primary">Sat</div>
+<!-- Date Cells -->
+<!-- Row 1 -->
+<div class="bg-white dark:bg-background-dark/50 min-h-[120px] p-2 text-slate-400" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">24</div>
+<div class="bg-white dark:bg-background-dark/50 min-h-[120px] p-2 text-slate-400" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">25</div>
+<div class="bg-white dark:bg-background-dark/50 min-h-[120px] p-2 text-slate-400" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">26</div>
+<div class="bg-white dark:bg-background-dark/50 min-h-[120px] p-2 text-slate-400" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">27</div>
+<div class="bg-white dark:bg-background-dark/50 min-h-[120px] p-2 text-slate-400" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">28</div>
+<div class="bg-white dark:bg-background-dark/50 min-h-[120px] p-2 text-slate-400" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">29</div>
+<div class="bg-white dark:bg-background-dark/50 min-h-[120px] p-2 text-slate-400" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">30</div>
+<!-- Row 2 -->
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">1</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">2</div>
+<!-- Event Cell -->
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer border-t-2 border-primary" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">
+<span class="font-bold">3</span>
+<div class="mt-2 p-1.5 bg-primary/20 text-primary text-[10px] rounded leading-tight font-semibold border-l-2 border-primary">
+                            Midterm Exam Week
+                        </div>
+</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer border-t-2 border-primary" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">
+<span class="font-bold">4</span>
+<div class="mt-2 p-1.5 bg-primary/20 text-primary text-[10px] rounded leading-tight font-semibold border-l-2 border-primary">
+                            Midterm Exam Week
+                        </div>
+</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer border-t-2 border-primary" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">
+<span class="font-bold">5</span>
+<div class="mt-2 p-1.5 bg-primary/20 text-primary text-[10px] rounded leading-tight font-semibold border-l-2 border-primary">
+                            Midterm Exam Week
+                        </div>
+<div class="mt-1 p-1.5 bg-blue-500/20 text-blue-400 text-[10px] rounded leading-tight font-semibold border-l-2 border-blue-500">
+                            Research Colloquium
+                        </div>
+</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">6</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">7</div>
+<!-- Row 3 -->
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">8</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">9</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer border-t-2 border-primary" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">
+<span class="font-bold">10</span>
+<div class="mt-2 p-1.5 bg-primary/20 text-primary text-[10px] rounded leading-tight font-semibold border-l-2 border-primary">
+                            Tech Summit 2023
+                        </div>
+</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">11</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">12</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">13</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">14</div>
+<!-- Additional Rows abbreviated for design sample -->
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">15</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">16</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">17</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">18</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">19</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">20</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">21</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">22</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">23</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">24</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">25</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">26</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">27</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">28</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">29</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">30</div>
+<div class="bg-white dark:bg-background-dark min-h-[120px] p-2 hover:bg-primary/5 cursor-pointer" onclick="document.getElementById('modal-event-detail').classList.remove('hidden')">31</div>
+
+
+</div>
+</section>
+<!-- Upcoming Events Feed -->
+<aside class="w-80 border-l border-primary/20 bg-white/50 dark:bg-black/20 flex flex-col overflow-hidden">
+<div class="p-6 border-b border-primary/10">
+<h3 class="text-lg font-bold">Upcoming Events</h3>
+<p class="text-xs text-slate-500">Chronological feed of announcements</p>
+</div>
+<div class="p-4 space-y-4 flex-1 overflow-y-auto">
+<!-- Event Entry -->
+<div class="p-4 rounded-xl bg-white dark:bg-background-dark border border-primary/10 hover:border-primary/40 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase">Oct 10-12</span>
+<span class="text-[10px] text-slate-500">Posted: Oct 1</span>
+</div>
+<h4 class="font-bold text-sm mb-1 leading-snug">Tech Summit 2023: Innovations in AI</h4>
+<div class="flex items-center gap-1 text-[11px] text-slate-500 mb-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                            Grand Auditorium
+                        </div>
+<p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Three-day event featuring keynote speakers from industry leaders in artificial intelligence and machine learning.</p>
+</div>
+<!-- Event Entry -->
+<div class="p-4 rounded-xl bg-white dark:bg-background-dark border border-primary/10 hover:border-primary/40 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase">Oct 15</span>
+<span class="text-[10px] text-slate-500">Posted: Sep 28</span>
+</div>
+<h4 class="font-bold text-sm mb-1 leading-snug">Career Orientation Seminar</h4>
+<div class="flex items-center gap-1 text-[11px] text-slate-500 mb-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                            Seminar Hall B
+                        </div>
+<p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">A guide for graduating students on how to navigate the job market in the current IT landscape.</p>
+</div>
+<!-- Event Entry -->
+<div class="p-4 rounded-xl bg-white dark:bg-background-dark border border-primary/10 hover:border-primary/40 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase">Oct 20</span>
+<span class="text-[10px] text-slate-500">Posted: Oct 2</span>
+</div>
+<h4 class="font-bold text-sm mb-1 leading-snug">Hackathon 2023 Kick-off</h4>
+<div class="flex items-center gap-1 text-[11px] text-slate-500 mb-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                            IT Lab 4 &amp; 5
+                        </div>
+<p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Join us for the opening ceremony of the annual 48-hour coding marathon.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Visualized Overlay: Create Event Modal (Hidden by default in actual app, shown here for visualization) -->
+<!-- Add 'hidden' class to hide -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 hidden" id="modal-create-event">
+<div class="bg-background-light dark:bg-background-dark w-full max-w-lg rounded-2xl shadow-2xl border border-primary/20 overflow-hidden">
+<div class="p-6 border-b border-primary/10 flex justify-between items-center bg-primary/5">
+<h3 class="text-xl font-bold">Post New Event</h3>
+<button class="size-8 rounded-full flex items-center justify-center hover:bg-primary/10 cursor-pointer">
+<span class="material-symbols-outlined" onclick="this.closest('.fixed').classList.add('hidden')">close</span>
+</button>
+</div>
+<div class="p-6 space-y-4">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-primary">Event Title</label>
+<input class="w-full bg-white dark:bg-black/20 border-primary/20 rounded-lg focus:ring-primary focus:border-primary font-display" placeholder="e.g., Computer Science Night" type="text"/>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-primary">Month</label>
+<select class="w-full bg-white dark:bg-black/20 border-primary/20 rounded-lg focus:ring-primary focus:border-primary font-display"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option selected="">October</option><option>November</option><option>December</option></select>
+</div>
+<div class="space-y-1 col-span-2">
+<label class="text-xs font-bold uppercase text-primary">Day Range</label>
+<input class="w-full bg-white dark:bg-black/20 border-primary/20 rounded-lg focus:ring-primary focus:border-primary font-display" placeholder="e.g., 3-10 or 15" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-primary">Year</label>
+<input class="w-full bg-white dark:bg-black/20 border-primary/20 rounded-lg focus:ring-primary focus:border-primary font-display" type="number" value="2023"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-primary">Venue</label>
+<input class="w-full bg-white dark:bg-black/20 border-primary/20 rounded-lg focus:ring-primary focus:border-primary font-display" placeholder="Room or Hall" type="text"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase text-primary">Brief Description</label>
+<textarea class="w-full bg-white dark:bg-black/20 border-primary/20 rounded-lg focus:ring-primary focus:border-primary font-display" placeholder="Describe the event..." rows="3"></textarea>
+</div>
+</div>
+<div class="p-6 bg-primary/5 flex gap-3 justify-end">
+<button class="px-6 py-2 rounded-lg border border-primary/20 font-semibold text-sm hover:bg-white/10 cursor-pointer" onclick="document.getElementById('modal-create-event').classList.add('hidden')">Cancel</button>
+<button class="px-6 py-2 rounded-lg bg-primary text-white font-semibold text-sm shadow-lg shadow-primary/20 cursor-pointer">Publish Event</button>
+</div>
+</div>
+</div>
+<!-- Visualized Overlay: Event Detail Modal (Hidden by default, used for illustration) -->
+<!-- This would normally be toggled by JS. Using 'hidden' class here -->
+<div class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[101] flex items-center justify-center p-4" id="modal-event-detail">
+<div class="bg-background-light dark:bg-background-dark w-full max-w-md rounded-2xl shadow-2xl border border-primary/20 overflow-hidden">
+<div class="relative h-32 bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-6xl opacity-30">event_note</span>
+<button class="absolute top-4 right-4 size-8 rounded-full bg-black/20 text-white flex items-center justify-center hover:bg-black/40 cursor-pointer">
+<span class="material-symbols-outlined" onclick="this.closest('.fixed').classList.add('hidden')">close</span>
+</button>
+</div>
+<div class="p-8 -mt-10">
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl shadow-xl border border-primary/10">
+<div class="text-primary font-bold text-sm mb-1">October 3-10, 2023</div>
+<h3 class="text-2xl font-bold mb-4">Midterm Exam Week</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase">Venue</p>
+<p class="text-sm">Main Campus Building, All Lecture Halls</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">description</span>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase">Description</p>
+<p class="text-sm leading-relaxed">Mandatory evaluation period for all CCIS students. Please refer to your specific department for detailed schedules per subject. Bring valid school ID and permit.</p>
+</div>
+</div>
+</div>
+<div class="mt-8 flex gap-2">
+<button class="flex-1 py-2.5 rounded-lg bg-primary/10 text-primary font-bold text-sm hover:bg-primary/20 transition-colors cursor-pointer">Edit Event</button>
+<button class="flex-1 py-2.5 rounded-lg border border-red-500/20 text-red-500 font-bold text-sm hover:bg-red-500/10 transition-colors cursor-pointer">Delete</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const themeToggle = document.getElementById('theme-toggle');
+        const btnFilters = document.getElementById('btn-filters');
+        const filtersDropdown = document.getElementById('filters-dropdown');
+        const btnPostEvent = document.getElementById('btn-post-event');
+        const modalCreateEvent = document.getElementById('modal-create-event');
+        const modalEventDetail = document.getElementById('modal-event-detail');
+
+        themeToggle.onclick = () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            themeToggle.querySelector('span').textContent = isDark ? 'light_mode' : 'dark_mode';
+        };
+
+        btnFilters.onclick = (e) => {
+            e.stopPropagation();
+            filtersDropdown.classList.toggle('hidden');
+        };
+
+        btnPostEvent.onclick = () => {
+            modalCreateEvent.classList.remove('hidden');
+        };
+
+        window.onclick = (event) => {
+            if (filtersDropdown && !filtersDropdown.contains(event.target) && event.target !== btnFilters) {
+                filtersDropdown.classList.add('hidden');
+            }
+            if (event.target === modalCreateEvent) {
+                modalCreateEvent.classList.add('hidden');
+            }
+            if (event.target === modalEventDetail) {
+                modalEventDetail.classList.add('hidden');
+            }
+        };
+    });
+    </script></body></html>
